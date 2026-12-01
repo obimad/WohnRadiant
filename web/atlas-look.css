@@ -1,0 +1,33 @@
+.topbar {
+  background:
+    radial-gradient(ellipse at 12% 110%, #c0e0f5a8, transparent 53%),
+    radial-gradient(ellipse at 82% 0%, #fffdf6de, transparent 48%),
+    linear-gradient(110deg, #f8fcff, #dceffa 64%, #eff8fc);
+  border-bottom-color: #b7d3e7;
+}
+
+.sidebar {
+  background: linear-gradient(145deg, #edf7fd 0, #f8fcff 230px, #fffdfa 490px);
+  border-right-color: #c8dce9;
+}
+
+.sidebar-intro h1 {
+  color: #173a5d;
+}
+
+.region-control select,
+.map-search,
+.map-reset {
+  border-color: #7d9bb4;
+  background-color: #f7fcff;
+}
+
+.region-control button {
+  color: #235a86;
+}
+
+.district-status { margin: 0; color: #235a86; font-size: 12px; }
+
+@media (max-width: 760px) {
+  .sidebar {border-bottom: 1px solid #c8dce9;}
+}

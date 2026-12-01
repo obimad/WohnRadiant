@@ -1,0 +1,10 @@
+.place-label {display:block!important;white-space:nowrap;font-size:12px;line-height:18px;color:#17243a;background:#ffffffed;padding:0 5px;border-radius:3px;box-shadow:0 0 0 1px #ffffff8c;max-width:240px;overflow:hidden;text-overflow:ellipsis;pointer-events:none;}
+.place-label--city {font-weight:700;font-size:14px;}
+.place-label--town {font-weight:600;font-size:13px;}
+.place-label[data-over-sites="true"] {background:transparent;box-shadow:none;text-shadow:0 0 2px #fff,0 1px 2px #fff,0 -1px 2px #fff;}
+.search-location-marker {display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;padding:0;color:#17243a;z-index:5;cursor:pointer;}
+.search-place-name {padding:6px 10px;background:#ffffff;border:2px solid #214c94;border-radius:5px;font:600 13px 'Segoe UI',sans-serif;white-space:nowrap;box-shadow:0 2px 8px #17243a26;}
+.search-place-pin {width:26px;height:34px;filter:drop-shadow(0 2px 2px #17243a55);}
+.search-place-pin path {fill:#214c94;stroke:white;stroke-width:2;}
+.search-place-pin circle {fill:white;stroke:none;}
+@media(max-width:760px){.place-label{font-size:12px;}.place-label--city{font-size:13px;}.search-place-name{font-size:13px;}}

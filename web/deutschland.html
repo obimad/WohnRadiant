@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dceffa">
+  <title>WohnRadiant · Erreichbarkeit und Wohnortvergleich</title>
+  <meta name="description" content="Deutschlandkarte mit Bundeslandauswahl, Ortssuche und kombinierbaren Erreichbarkeitskriterien für Gesundheit, Bildung und Alltag.">
+  <link rel="icon" href="assets/wohnradiant/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="accessibility.css">
+  <link rel="stylesheet" href="orientation.css?v=20261201-standortpunkte">
+  <link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="legal.css"><link rel="stylesheet" href="atlas-look.css?v=20261201-kreise">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true"><defs>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M7 21V4h10v17M3 21V10h4m10 0h4v11M10 8h4m-2-2v4M10 21v-5h4v5M10 12h.1m3.9 0h.1"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1.5 3 6.5 3 8 0M8 10h.1m7.9 0h.1M11 3c-1 3 2 5 4 3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m11 8 4 1 3 4m-7-5-4 5m4-5-1 7 5 3v4m-5-7-4 7"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="m3 8 2-5h14l2 5v3H3zM5 11v10h14V11M9 21v-6h6v6M8 3v8m8-8v8"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="m2 10 10-7 10 7M5 9v12h14V9M10 21v-6h4v6M9 10h.1m5.9 0h.1M12 3V1h5"/></symbol>
+    <symbol id="i-rail" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="3"/><path d="M5 10h14M8 21l3-3m5 3-3-3M9 14h.1m5.9 0h.1M12 2v8"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M3 16q3-4 6 0t6 0t6 0M3 21q3-4 6 0t6 0t6 0M7 12V4a2 2 0 0 1 4 0m3 8V4a2 2 0 0 1 4 0M7 7h7"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 9 2-5h12l2 5M3 10h18v8H3zM6 18v3m12-3v3M6 14h2m8 0h2"/></symbol>
+    <symbol id="i-charge" viewBox="0 0 24 24"><path d="M4 21V3h11v18M2 21h15M18 4l3 3v10a2 2 0 0 1-4 0v-4h-2M10 6 7 10h5l-3 5"/></symbol>
+  </defs></svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="WohnRadiant Startseite"><img src="assets/wohnradiant/mark.svg" alt="" width="34" height="34"><span>Wohn<span class="brand-light">Radiant</span></span></a>
+    <div class="topbar-center"><span class="topic-dot"></span> Gesundheit · Alltag · Mobilität</div>
+    <a href="themen.html" class="text-button" target="_blank">Themenkatalog ↗</a><button id="method-open" class="text-button"><svg><use href="#i-info"/></svg><span>Daten &amp; Methode</span></button>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Kartensteuerung">
+      <div class="sidebar-intro"><h1 id="atlas-heading">Wo lebst du?</h1><p id="atlas-subtitle">Wo viele Menschen leben: Bevölkerungsdichte nach Zensus 2022.</p></div>
+      <div class="region-control"><label for="region-select">Bundesland</label><select id="region-select" disabled><option value="">Deutschlandübersicht</option></select><button id="country-back" type="button">← Deutschlandübersicht</button></div>
+      <div class="region-control" id="district-control" hidden><label id="district-label" for="district-select">Landkreis oder kreisfreie Stadt</label><select id="district-select"><option value="">Ganzes Bundesland</option></select><p class="district-status" id="district-status" role="status" hidden></p></div>
+      <section id="country-intro"><h2>Wo leben<br>die Menschen?</h2><p>Die Farben zeigen die Einwohner je Quadratkilometer. Dunkelblau hebt dicht besiedelte Gebiete hervor; dünn besiedelte Gebiete erscheinen hellgelb.</p><p><strong>Zensus-Stichtag: 15. Mai 2022.</strong><br>Darstellung im 4 × 4-km-Raster.</p><p id="country-scope">Klicke auf ein Bundesland oder wähle es aus der Liste. Dort kannst du Krankenhäuser, Ärzte, Einkauf, Freizeit und weitere Angebote auswählen und kombinieren.</p><a href="/themen.html" target="_blank">Themenkatalog ansehen ↗</a></section>
+      <div id="region-detail" hidden>
+      <label class="analysis-mode"><input id="comparison-mode" type="checkbox"><span>Mehrere Angebote kombinieren</span></label>
+      <section id="comparison-panel" hidden aria-label="Erreichbarkeitsvergleich"><p>Maximale Entfernungen festlegen. Alle gewählten Grenzen müssen passen.</p><div id="comparison-criteria" class="comparison-criteria"></div><label class="school-or"><input id="school-alternatives" type="checkbox" checked>Gewählte Schulformen als Alternativen (ODER)</label><p class="comparison-quality">Erreichbarkeit im unvollständigen OSM-Bestand. Fehlende Standorte können Wege überschätzen. Keine Bewertung von Schulqualität oder freien Plätzen.</p><p id="comparison-result" role="status"></p></section>
+      <div id="single-options">
+      <div class="theme-groups" role="group" aria-label="Themenbereich"><button data-group="medical" aria-pressed="true">Medizin</button><button data-group="everyday" aria-pressed="false">Alltag &amp; Bildung</button><button data-group="mobility" aria-pressed="false">Mobilität</button><button data-group="leisure" aria-pressed="false">Freizeit &amp; Kultur</button></div>
+      <div class="section-heading"><span>Was möchtest du ansehen?</span><span class="step-label">THEMA</span></div>
+      <div id="category-options" class="category-options" role="group" aria-label="Angebotsart"></div>
+      <div id="detail-menu" class="detail-menu" hidden><label for="category-detail">Unterkategorie</label><select id="category-detail"></select></div>
+      </div>
+      <section id="cuisine-options" class="detail-menu" hidden><label for="cuisine-filter">Gastronomie-Punkte nach Küche filtern</label><select id="cuisine-filter"></select><p id="cuisine-count" class="point-hint"></p></section>
+      <div class="travel-profile"><svg><use id="travel-icon" href="#i-pin"/></svg><div><strong id="travel-title">Entfernung im Wegenetz</strong><span id="travel-description">Kilometer · kurze Strecken in Metern</span></div><span class="profile-badge">MODELL</span></div>
+      <section class="data-summary" aria-live="polite"><div class="summary-top"><span>Erfasste Standorte</span><span class="live-dot"></span></div><div class="site-count"><strong id="site-count">…</strong><span id="site-region-label">im gewählten Bundesland</span></div><p id="outside-count"></p><p id="coverage-note"></p><p class="category-description" id="category-description"></p></section>
+      <div class="display-options"><label class="toggle-row" for="show-sites"><span>Standorte anzeigen</span><input id="show-sites" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label><label class="opacity-label" for="opacity"><span>Deckkraft der Heatmap</span><output id="opacity-output">100 %</output></label><input id="opacity" type="range" min="0" max="100" value="100"><label class="opacity-label point-opacity-label" for="site-opacity"><span>Deckkraft der Standortpunkte</span><output id="site-opacity-output">60 %</output></label><input id="site-opacity" type="range" min="0" max="100" value="60" step="5"><p class="point-hint">Kleine Punkte in der Übersicht, größere beim Hineinzoomen. Such-Pins bleiben gut sichtbar.</p></div>
+      <section class="energy-options" aria-label="Energie und Umfeld"><h2>Energie &amp; Umfeld</h2><label><input type="checkbox" id="show-wind"><span class="energy-key wind" aria-hidden="true"></span>Windparks und Windräder</label><label><input type="checkbox" id="show-solar"><span class="energy-key solar" aria-hidden="true"></span>Solarparks einblenden</label><p>Erfasste Anlagen und Flächen. Keine Bewertung von Sichtbarkeit, Lärm oder Wohnqualität. Windpark-Zuordnungen sind lückenhaft; Dach-PV wird nicht systematisch dargestellt.</p></section>
+      <div class="sidebar-footer"><span class="prototype-pill">DATENPROTOTYP</span><p id="scope-note">Entfernung im erfassten Bestand.</p><span id="data-date">Daten werden geladen …</span></div>
+      </div>
+<div class="site-legal"><p>WohnRadiant</p><nav class="legal-links" aria-label="Rechtliche Informationen"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div>
+    </aside>
+    <section class="map-section" aria-label="Interaktive Deutschlandkarte">
+      <p id="map-help" class="sr-only">Karte mit den Pfeiltasten verschieben oder einen Ort suchen. Mit Kartenmitte prüfen lässt sich der Zahlenwert ohne Mausklick abfragen.</p>
+      <div id="map" role="region" aria-label="Karte der modellierten Entfernungen" aria-describedby="map-help"></div>
+      <div class="map-search"><svg><use href="#i-search"/></svg><label class="sr-only" for="search">Ort oder Postleitzahl suchen</label><input id="search" type="search" placeholder="Ort oder PLZ suchen" autocomplete="off" aria-controls="search-results" aria-expanded="false"><kbd>↵</kbd><div id="search-results" class="search-results" hidden></div></div>
+      <div class="map-context"><span class="context-dot"></span><span id="map-context">Krankenhäuser</span><span class="context-divider"></span><span id="map-measure-label">Entfernung</span></div>
+      <button id="reset-view" class="map-reset" aria-label="Ganz Brandenburg anzeigen" title="Ganz Brandenburg anzeigen"><svg><use href="#i-reset"/></svg></button>
+      <div class="map-instruction" id="map-instruction"><svg><use href="#i-pin"/></svg><span>Kartenpunkt anklicken oder</span><button id="check-center" type="button" disabled>Kartenmitte prüfen</button></div>
+      <div class="map-status" id="map-status" role="status">Kartendaten werden geladen …</div>
+      <section class="point-card" id="point-card" aria-live="polite" hidden><button class="point-close" id="point-close" aria-label="Punktauswahl schließen">×</button><div class="eyebrow">DEIN AUSGEWÄHLTER PUNKT</div><h2 id="point-title">Verbindung wird berechnet …</h2><div id="point-result"></div></section>
+      <section class="legend" aria-label="Legende mit nummerierten Werteklassen"><div class="legend-heading"><span id="legend-title">Strecke zum nächsten Standort</span><span id="legend-unit">KM</span></div><ol id="legend-classes" class="legend-classes" aria-label="Wertebereiche"></ol><p class="legend-direction">Dunkelblau: kurze Wege · Hellgelb: weite Wege</p><div class="legend-bottom"><span id="legend-footnote">Kilometer · erfasstes Wegenetz</span><span class="missing-key" title="Keine Modellverbindung. Keine Aussage über die tatsächliche Versorgung."><i aria-hidden="true"></i> Schraffur: unbekannt</span></div></section>
+      <div class="map-credit"><span id="population-credit">© Statistische Ämter des Bundes und der Länder, 2024 · Zensus 2022 · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noreferrer">dl-de/by-2-0</a> · </span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap-Mitwirkende</a> · ODbL · <span id="raster-credit">Raster 4 × 4 km · </span><span id="model-credit">Bevölkerungsdichte am 15.05.2022</span></div>
+    </section>
+  </main>
+  <dialog id="method-dialog"><div class="dialog-header"><div><div class="eyebrow">TRANSPARENTE GRUNDLAGE</div><h2>Daten &amp; Methode</h2></div><button id="method-close" class="close-button" aria-label="Dialog schließen">×</button></div><div id="method-content"><p>Datenbericht wird geladen …</p></div></dialog>
+  <script src="boot.js?v=20261201-kreise"></script>
+</body>
+</html>

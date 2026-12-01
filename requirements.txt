@@ -1,0 +1,7 @@
+# Python 3.13; Hauptabhaengigkeiten des lokal getesteten Rechenlaufs.
+numpy==2.4.1
+scipy==1.17.0
+Pillow==12.1.0
+osmium==4.3.2
+shapely==2.2.0
+pyproj==3.7.2

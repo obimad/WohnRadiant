@@ -1,0 +1,15 @@
+/.local/
+/.research/
+/.vendor-python/
+/.venv/
+/.pytest_cache/
+/data/
+/web/data/
+/exports/
+/docs/*.json
+/docs/screenshots/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
